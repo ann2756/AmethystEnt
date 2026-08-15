@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Amethyst Entertainment</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #16002b, #4b0082, #8e44ad);
+        color: white;
+        min-height: 100vh;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 700px;
+        margin: auto;
+        padding: 50px 0;
+    }
+
+    .card {
+        background: rgba(20, 0, 40, 0.85);
+        padding: 35px;
+        border-radius: 25px;
+        box-shadow: 0 0 30px rgba(200, 120, 255, 0.35);
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 35px;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    button {
+        background: #b76cff;
+        color: white;
+        border: none;
+        padding: 15px 35px;
+        border-radius: 30px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #d19aff;
+        transform: scale(1.05);
+    }
+
+    #auditionForm {
+        display: none;
+        text-align: left;
+        margin-top: 30px;
+    }
+
+    label {
+        display: block;
+        margin-top: 22px;
+        margin-bottom: 8px;
+        font-weight: bold;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 13px;
+        border-radius: 12px;
+        border: 2px solid #9b59b6;
+        background: #21003b;
+        color: white;
+        font-size: 15px;
+        outline: none;
+    }
+
+    textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: #d19aff;
+    }
+
+    .submit {
+        display: block;
+        margin: 30px auto 0;
+    }
+
+    #success {
+        display: none;
+        margin-top: 25px;
+        padding: 20px;
+        background: rgba(155, 89, 182, 0.3);
+        border-radius: 15px;
+        text-align: center;
+    }
+
+    .members {
+        color: #d8aaff;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>💜 Amethyst Entertainment 💜</h1>
+
+        <p>
+            Welcome to the official Amethyst Entertainment Website,
+            to audition, click the button below.
+        </p>
+
+        <button onclick="showAudition()">Audition</button>
+
+        <div id="auditionForm">
+
+            <h2>✨ Audition Form ✨</h2>
+
+            <label>
+                Please fill in your name here
+                (not full name, just nickname.)
+            </label>
+            <input type="text" id="nickname" placeholder="Your nickname">
+
+            <label>
+                What member of KATSEYE are you interested in being?
+            </label>
+
+            <select id="member">
+                <option value="">Choose a member</option>
+                <option>Manon</option>
+                <option>Sophia</option>
+                <option>Megan</option>
+                <option>Yoonchae</option>
+            </select>
+
+            <label>
+                What is your country/time zone?
+            </label>
+            <input type="text" id="timezone" placeholder="Example: Germany / CET">
+
+            <label>
+                How often are you online on TikTok?
+            </label>
+            <textarea id="tiktok" placeholder="Tell us how often you're active on TikTok"></textarea>
+
+            <label>
+                How often are you online on Roblox?
+            </label>
+            <textarea id="roblox" placeholder="Tell us how often you're active on Roblox"></textarea>
+
+            <label>
+                How much experience do you have from past entertainments/groups?
+            </label>
+            <textarea id="experience" placeholder="Tell us about your experience"></textarea>
+
+            <label>
+                Why would you like to join us, and why are you writing this?
+            </label>
+            <textarea id="reason" placeholder="Tell us why you would like to join Amethyst Entertainment"></textarea>
+
+            <button class="submit" onclick="submitAudition()">
+                Submit Audition 💜
+            </button>
+
+            <div id="success">
+                <h2>✨ Audition Submitted! ✨</h2>
+                <p>
+                    Thank you for auditioning for Amethyst Entertainment!
+                    We appreciate you taking the time to apply 💜
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function showAudition() {
+    document.getElementById("auditionForm").style.display = "block";
+
+    document.getElementById("auditionForm").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function submitAudition() {
+
+    const nickname = document.getElementById("nickname").value;
+    const member = document.getElementById("member").value;
+    const timezone = document.getElementById("timezone").value;
+    const tiktok = document.getElementById("tiktok").value;
+    const roblox = document.getElementById("roblox").value;
+    const experience = document.getElementById("experience").value;
+    const reason = document.getElementById("reason").value;
+
+    if (
+        nickname === "" ||
+        member === "" ||
+        timezone === "" ||
+        tiktok === "" ||
+        roblox === "" ||
+        experience === "" ||
+        reason === ""
+    ) {
+        alert("Please fill in every question before submitting 💜");
+        return;
+    }
+
+    document.getElementById("success").style.display = "block";
+
+    document.getElementById("success").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+</script>
+
+</body>
+</html>
